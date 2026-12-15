@@ -1,0 +1,7 @@
+numpy
+PySide6
+pyqtgraph
+pyusb
+libusb-package
+pytest
+pyinstaller

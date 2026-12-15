@@ -1,0 +1,24 @@
+<!-- MSI installer (WiX 5). Built by build.py: wix build -d Version=... -d Dist=dist\VirtualOsc -d Icon=build\app.ico -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- UpgradeCode never changes: a newer version replaces the old one in place -->
+  <Package Name="Virtual Osc" Manufacturer="Virtual Osc" Version="$(Version)"
+           UpgradeCode="DAEE717A-17D8-445D-90F0-0B07A3794617" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="Ya está instalada una versión más nueva de Virtual Osc." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="app.ico" SourceFile="$(Icon)" />
+    <Property Id="ARPPRODUCTICON" Value="app.ico" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Virtual Osc" />
+    </StandardDirectory>
+
+    <Feature Id="Main">
+      <Files Directory="INSTALLFOLDER" Include="$(Dist)\**" />
+      <Component Directory="ProgramMenuFolder">
+        <Shortcut Name="Virtual Osc" Description="Osciloscopio Hantek 6022BE"
+                  Target="[INSTALLFOLDER]VirtualOsc.exe" WorkingDirectory="INSTALLFOLDER" Icon="app.ico" />
+        <RegistryValue Root="HKCU" Key="Software\VirtualOsc" Name="shortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </Feature>
+  </Package>
+</Wix>

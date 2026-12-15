@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Build output (python build.py regenerates all of it, specs included)
+build/
+dist/
+*.spec
+
+# Local settings / logs
+VirtualOsc.ini
+*.log
+
+# Tooling
+.claude/
+.claude-flow/
+.vscode/
+.idea/
